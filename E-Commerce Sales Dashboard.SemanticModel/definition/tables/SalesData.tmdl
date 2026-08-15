@@ -1,0 +1,238 @@
+table SalesData
+	lineageTag: 3ab173d1-4976-4509-be30-88707ffe124f
+
+	column index
+		dataType: int64
+		formatString: 0
+		lineageTag: 94fb681e-82d5-4319-b458-f5bfcba1c5fd
+		summarizeBy: sum
+		sourceColumn: index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 9290ba13-7bc1-4c0a-91c0-b1e94714ccdd
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7cdbf93c-7318-4bb2-9ce0-db8fa11e2e38
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: a55e4269-b357-4c8c-b6b5-9d0b87ec9350
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fulfilment
+		dataType: string
+		lineageTag: 4abb5b9b-61ab-4bdb-96d7-de226db14843
+		summarizeBy: none
+		sourceColumn: Fulfilment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Channel '
+		dataType: string
+		lineageTag: 106c7d82-5068-46c1-8531-cf09131f1250
+		summarizeBy: none
+		sourceColumn: "Sales Channel "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship-service-level
+		dataType: string
+		lineageTag: b8848e5e-7c7a-4b07-94d9-359414b47e7a
+		summarizeBy: none
+		sourceColumn: ship-service-level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Style
+		dataType: string
+		lineageTag: 1002261e-da4b-406e-9407-14712aea2deb
+		summarizeBy: none
+		sourceColumn: Style
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 2c5207c7-f43a-40cb-a4d6-43520e161511
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: ae77f23c-6a14-4d4f-8b06-7071d37a703f
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: e4e382f1-8a5e-4c4c-a4f0-10e762448660
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASIN
+		dataType: string
+		lineageTag: 5df8fe80-feaf-4708-aa9e-f5bd98441738
+		summarizeBy: none
+		sourceColumn: ASIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Courier Status'
+		dataType: string
+		lineageTag: 2c94a926-8eca-41c0-8568-29cea3912ba1
+		summarizeBy: none
+		sourceColumn: Courier Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c5c0560-a62d-4ced-bf09-0e60074527cd
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: abb5252e-0e55-448f-ba99-068198f82784
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 84271529-b091-48d3-bcde-3cd9415c36d2
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ship-city
+		dataType: string
+		lineageTag: e4450b6a-a9cb-4d89-b877-5bb3c6db37b0
+		summarizeBy: none
+		sourceColumn: ship-city
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship-state
+		dataType: string
+		lineageTag: 8e5885e6-d5b7-452b-b727-b172c4742c9f
+		summarizeBy: none
+		sourceColumn: ship-state
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship-postal-code
+		dataType: int64
+		formatString: 0
+		lineageTag: 48148c1c-467e-4040-974d-18fb2be41f90
+		summarizeBy: sum
+		sourceColumn: ship-postal-code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship-country
+		dataType: string
+		lineageTag: fd4485c9-c69c-40eb-be4c-a9f86e274e50
+		summarizeBy: none
+		sourceColumn: ship-country
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion-ids
+		dataType: string
+		lineageTag: 8225632e-5d77-42ce-ae14-4f53d48588cd
+		summarizeBy: none
+		sourceColumn: promotion-ids
+
+		annotation SummarizationSetBy = Automatic
+
+	column B2B
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ac8ce7bf-4ee0-4c1a-b8ec-b64bfd58604c
+		summarizeBy: none
+		sourceColumn: B2B
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulfilled-by
+		dataType: string
+		lineageTag: 813eb725-bcda-49bd-9e54-c8ce71782f4c
+		summarizeBy: none
+		sourceColumn: fulfilled-by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesData = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\My_Buddy\Downloads\Amazon Sale Report.csv\Amazon Sale Report.csv"),[Delimiter=",", Columns=24, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"index", Int64.Type}, {"Order ID", type text}, {"Date", type text}, {"Status", type text}, {"Fulfilment", type text}, {"Sales Channel ", type text}, {"ship-service-level", type text}, {"Style", type text}, {"SKU", type text}, {"Category", type text}, {"Size", type text}, {"ASIN", type text}, {"Courier Status", type text}, {"Qty", Int64.Type}, {"currency", type text}, {"Amount", type number}, {"ship-city", type text}, {"ship-state", type text}, {"ship-postal-code", Int64.Type}, {"ship-country", type text}, {"promotion-ids", type text}, {"B2B", type logical}, {"fulfilled-by", type text}, {"Unnamed: 22", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Amount"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","","Unknown",Replacer.ReplaceValue,{"Courier Status"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","","Unknown",Replacer.ReplaceValue,{"fulfilled-by"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","","No Promotion",Replacer.ReplaceValue,{"promotion-ids"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","","INR",Replacer.ReplaceValue,{"currency"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","","Unknown",Replacer.ReplaceValue,{"ship-city", "ship-state"}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Replaced Value5",{{"ship-city", Text.Clean, type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Cleaned Text",{{"ship-city", Text.Upper, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Uppercased Text",{{"ship-city", Text.Clean, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Cleaned Text1",{{"ship-city", Text.Proper, type text}, {"ship-state", Text.Proper, type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Capitalized Each Word",{"Unnamed: 22"}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Removed Columns", {{"Date", type date}}, "en-US"),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Changed Type with Locale","Shipped - Delivered to Buyer","Shipped",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","Shipped - Returned to Seller","Returned",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","Shipped - Rejected by Buyer","Rejected",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","Shipped - Shipped - Picked Up","Picked Up",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","Shipped - Damaged","Shipped",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","Shipped - Lost in Transit","Shipped",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","Pending - Waiting for Pick Up","Pending",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Replaced Value12","Shipped - Out for Delivery","Out for Delivery",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value14" = Table.ReplaceValue(#"Replaced Value13","Shipped - Picked Up","Picked Up",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value15" = Table.ReplaceValue(#"Replaced Value14","Shipped - Returning to Seller","Shipped",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value16" = Table.ReplaceValue(#"Replaced Value15","Shipping","Pending",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value17" = Table.ReplaceValue(#"Replaced Value16","Rejected","Cancelled",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value18" = Table.ReplaceValue(#"Replaced Value17","Pending","Shipped",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value19" = Table.ReplaceValue(#"Replaced Value18","Picked Up","Shipped",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value20" = Table.ReplaceValue(#"Replaced Value19","Out for Delivery","Delivered",Replacer.ReplaceText,{"Status"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value20", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

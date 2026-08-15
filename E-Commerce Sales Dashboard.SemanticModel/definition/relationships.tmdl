@@ -1,0 +1,4 @@
+relationship e3fb3ccf-7296-13d4-63dd-711e310a4930
+	fromColumn: SalesData.Date
+	toColumn: DimDate.Date
+

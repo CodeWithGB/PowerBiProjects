@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "20f641e4db841c0d7273",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 10000,
+    "height": 720,
+    "width": 255.71428571428572,
+    "tabOrder": 15001
+  },
+  "visualGroup": {
+    "displayName": "Control Panel",
+    "groupMode": "ScaleMode"
+  }
+}

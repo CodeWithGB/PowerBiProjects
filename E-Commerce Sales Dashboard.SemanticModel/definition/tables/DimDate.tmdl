@@ -1,0 +1,101 @@
+table DimDate
+	lineageTag: 379b93f0-845b-4241-9b07-e8f3d7a7bfc6
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 7ac7e829-5683-4734-98e5-68b95b3d6b81
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 9e3e07cc-4cc1-4ea6-9e0c-f53ab0d0b64d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 343fafc2-cdea-4cc8-b34a-3806caecc48c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: ac753fdb-6e33-48b9-89c3-184716f6890b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Month'
+		lineageTag: 817d1e8d-160d-4f20-90b0-c9cf558bb4e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Short Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 736c6c60-5d3d-40ac-9e98-490e1be853d3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter'
+		lineageTag: 60e28456-384d-4737-9b1a-e9c0c827d359
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		formatString: 0
+		lineageTag: 0107d225-d532-47e0-b02e-52ebc6ab2ffb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day of Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		lineageTag: 24d2fd5d-c1aa-476c-8fb0-029118f0a12c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Short Month", FORMAT([Date], "MMM"),
+				    "Quarter", "Q" & FORMAT([Date], "Q"),
+				    "Year Quarter", YEAR([Date]) & "-Q" & FORMAT([Date], "Q"),
+				    "Day of Week", WEEKDAY([Date]),
+				    "Day Name", FORMAT([Date], "DDDD")
+				)
+
+	annotation PBI_Id = f3dd76d62601439fb69daec60150f4b8
+

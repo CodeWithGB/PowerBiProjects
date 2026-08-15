@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "be4267c0dc167e028d20",
+  "position": {
+    "x": 0,
+    "y": 217.14285714285717,
+    "z": 2000,
+    "height": 174.28571428571431,
+    "width": 255.71428571428572,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Accounts",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "20f641e4db841c0d7273",
+  "isHidden": true
+}

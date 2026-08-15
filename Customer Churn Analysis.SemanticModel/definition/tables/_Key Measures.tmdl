@@ -1,0 +1,43 @@
+table '_Key Measures'
+	lineageTag: 7259f468-a864-44bc-a709-17547c8ab6f1
+
+	measure 'Total Customers' = COUNTROWS(CustomerData)
+		formatString: #,0
+		lineageTag: f4f35478-4fc2-4cfe-be22-56aa7c6aa2d6
+
+	measure 'Total Churned' = CALCULATE(COUNTROWS(CustomerData),CustomerData[Churn]="Yes")
+		formatString: 0
+		lineageTag: 83de1cf5-43e0-4fc1-a93e-44cf54db0a1c
+
+	measure 'Churn Rate' = DIVIDE([Total Churned], [Total Customers], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6950f5e8-9a0b-4dcc-a37c-40c87ed5310c
+
+	measure 'Avg Tenure (Months)' = AVERAGE(CustomerData[tenure])
+		formatString: 0.00
+		lineageTag: fd101c11-df98-41c4-a255-8c32850f0c2d
+
+	measure 'Avg Monthly Charges' = AVERAGE(CustomerData[MonthlyCharges])
+		formatString: "₹"\ #,0.00;#,0.00\ -"₹";"₹"\ #,0.00
+		lineageTag: 8a0c08a1-14c9-49ca-a926-bdb16cc6af8c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure 'Revenue Lost' = CALCULATE(SUM(CustomerData[TotalCharges]),CustomerData[Churn]="Yes")
+		formatString: "₹"\ #,0.00;#,0.00\ -"₹";"₹"\ #,0.00
+		lineageTag: a0a0b73e-4af5-4c84-834b-91017d046ed7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	partition '_Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

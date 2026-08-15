@@ -1,0 +1,21 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["SalesData","_KeyMeasures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table SalesData
+ref table DimDate
+ref table _KeyMeasures
+
+ref cultureInfo en-IN
+

@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 4.8000001907348633,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 421,
+            "y": 31
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "379b93f0-845b-4241-9b07-e8f3d7a7bfc6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 705,
+            "y": 98
+          },
+          "nodeIndex": "_KeyMeasures",
+          "nodeLineageTag": "d3a4587b-9f61-41dd-8a3c-5f9d8302ad0c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "SalesData",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
